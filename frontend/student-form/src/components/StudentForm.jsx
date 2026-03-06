@@ -1,56 +1,9 @@
-// import React, { useState } from "react";
-// import Step1 from "./Step1";
-// import Step2 from "./Step2";
-// import Step3 from "./Step3";
-// import Step4 from "./Step4";
-// import Step5 from "./Step5";
-// import "./StudentForm.css";
-
-// function StudentForm() {
-
-// const [step,setStep] = useState(1);
-
-// const nextStep = () =>{
-// setStep(step + 1);
-// }
-
-// const prevStep = () =>{
-// setStep(step - 1);
-// }
-
-// switch(step){
-
-// case 1:
-// return <Step1 nextStep={nextStep} />
-
-// case 2:
-// return <Step2 nextStep={nextStep} prevStep={prevStep} />
-
-// case 3:
-// return <Step3 nextStep={nextStep} prevStep={prevStep} />
-
-// case 4:
-// return <Step4 nextStep={nextStep} prevStep={prevStep} />
-
-// case 5:
-// return <Step5 prevStep={prevStep} />
-
-// default:
-// return null
-
-// }
-
-// }
-
-// export default StudentForm;
-
 import React, { useState } from "react";
 import Step1 from "./Step1";
 import Step2 from "./Step2";
 import Step3 from "./Step3";
 import Step4 from "./Step4";
 import Step5 from "./Step5";
-import "./StudentForm.css";
 
 function StudentForm() {
 
@@ -95,15 +48,24 @@ stepComponent = null;
 
 return (
 
-<div>
+<div className="bg-slate-300 min-h-screen">
 
-{/* Top Heading */}
-<div className="form-title">
-<h1>Student Details Form</h1>
-<p>Please fill in all the required information accurately</p>
+{/* Heading */}
+
+<div className="text-center pt-10">
+
+<h1 className="text-4xl font-bold text-indigo-600">
+Student Details Form
+</h1>
+
+<p className="text-gray-700 mt-2">
+Please fill in all the required information accurately
+</p>
+
 </div>
 
-{/* Current Step */}
+{/* Step Component */}
+
 {stepComponent}
 
 </div>

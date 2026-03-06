@@ -276,3 +276,96 @@ color:#374151;
 font-size:16px;
 margin-top:0px; 
 }
+.error{
+color:red;
+font-size:13px;
+margin-top:5px;
+}
+/* ================= MOBILE VIEW ================= */
+
+@media (max-width:768px){
+
+
+.page{
+margin-top:20px;
+padding:10px;
+
+}
+
+
+.form-card{
+width:100%;
+padding:25px;
+border-radius:10px;
+
+}
+
+
+.form-title h1{
+font-size:26px;
+}
+
+.form-title p{
+font-size:14px;
+}
+
+
+.form-header h2{
+font-size:20px;
+}
+
+
+.step-circle,
+.step-circle-purple,
+.step-circle-green,
+.step-circle-orange,
+.step-circle-teal{
+width:35px;
+height:35px;
+font-size:14px;
+}
+
+
+.form-grid{
+grid-template-columns:1fr;
+gap:20px;
+}
+
+
+.full-width{
+grid-column:span 1;
+}
+
+
+.checkbox-grid{
+grid-template-columns:1fr;
+gap:12px;
+}
+
+
+.radio-group{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+
+.button-area{
+text-align:center;
+}
+
+.next-btn{
+width:100%;
+padding:14px;
+font-size:16px;
+}
+
+
+.form-field input,
+.form-field select{
+padding:12px;
+font-size:14px;
+margin-right: 5px;
+}
+
+}

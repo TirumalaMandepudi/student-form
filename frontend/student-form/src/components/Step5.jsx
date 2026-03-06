@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./StudentForm.css";
 
 function Step5() {
 
@@ -7,141 +6,216 @@ const [internship,setInternship] = useState("");
 const [internshipInterest,setInternshipInterest] = useState("");
 const [certification,setCertification] = useState("");
 
+const [errors,setErrors] = useState({});
+const [submitted,setSubmitted] = useState(false);
+
 const handleSubmit = () => {
 
-if(internship === "" || internshipInterest === "" || certification === ""){
-alert("Please fill all fields");
-return;
+let newErrors = {};
+
+if(internship === ""){
+newErrors.internship = "**Please select an option**";
 }
 
-alert("Form Submitted Successfully");
+if(internshipInterest === ""){
+newErrors.internshipInterest = "**Please select an option**";
+}
+
+if(certification === ""){
+newErrors.certification = "**Please select an option**";
+}
+
+setErrors(newErrors);
+
+if(Object.keys(newErrors).length === 0){
+setSubmitted(true);
+}
 
 };
 
 return(
 
-<div className="page">
+<div className="flex justify-center bg-slate-300 mt-6 px-4">
 
-<div className="form-card">
+<div className="bg-white w-full max-w-3xl p-10 rounded-xl shadow-lg">
 
-<div className="form-header">
-<div className="step-circle-teal">5</div>
-<h2>Additional Information</h2>
+{/* Header */}
+
+<div className="flex items-center mb-8">
+
+<div className="w-11 h-11 bg-teal-500 text-white rounded-full flex items-center justify-center font-bold mr-4">
+5
+</div>
+
+<h2 className="text-xl font-semibold text-slate-800">
+Additional Information
+</h2>
+
 </div>
 
 
 {/* Internship Completed */}
 
-<div className="radio-section">
+<div className="mb-8">
 
-<label>Internship Completed? <span>*</span></label>
+<label className="block mb-2 font-medium text-slate-700">
+Internship Completed? <span className="text-red-500">*</span>
+</label>
 
-<div className="radio-group">
+<div className="flex items-center gap-6">
 
-<label>
+<label className="flex items-center gap-2 cursor-pointer">
 <input
 type="radio"
 name="internship"
 value="Yes"
 checked={internship === "Yes"}
-onChange={(e)=>setInternship(e.target.value)}
+onChange={(e)=>{
+setInternship(e.target.value);
+setErrors({...errors,internship:""});
+}}
 />
 Yes
 </label>
 
-<label>
+<label className="flex items-center gap-2 cursor-pointer">
 <input
 type="radio"
 name="internship"
 value="No"
 checked={internship === "No"}
-onChange={(e)=>setInternship(e.target.value)}
+onChange={(e)=>{
+setInternship(e.target.value);
+setErrors({...errors,internship:""});
+}}
 />
 No
 </label>
 
 </div>
+
+{errors.internship && (
+<p className="text-red-500 text-sm mt-1">{errors.internship}</p>
+)}
 
 </div>
 
 
 {/* Interested Internship */}
 
-<div className="radio-section">
+<div className="mb-8">
 
-<label>Interested in Internship Opportunities? <span>*</span></label>
+<label className="block mb-2 font-medium text-slate-700">
+Interested in Internship Opportunities? <span className="text-red-500">*</span>
+</label>
 
-<div className="radio-group">
+<div className="flex items-center gap-6">
 
-<label>
+<label className="flex items-center gap-2 cursor-pointer">
 <input
 type="radio"
 name="internshipInterest"
 value="Yes"
 checked={internshipInterest === "Yes"}
-onChange={(e)=>setInternshipInterest(e.target.value)}
+onChange={(e)=>{
+setInternshipInterest(e.target.value);
+setErrors({...errors,internshipInterest:""});
+}}
 />
 Yes
 </label>
 
-<label>
+<label className="flex items-center gap-2 cursor-pointer">
 <input
 type="radio"
 name="internshipInterest"
 value="No"
 checked={internshipInterest === "No"}
-onChange={(e)=>setInternshipInterest(e.target.value)}
+onChange={(e)=>{
+setInternshipInterest(e.target.value);
+setErrors({...errors,internshipInterest:""});
+}}
 />
 No
 </label>
 
 </div>
+
+{errors.internshipInterest && (
+<p className="text-red-500 text-sm mt-1">{errors.internshipInterest}</p>
+)}
 
 </div>
 
 
 {/* Certification */}
 
-<div className="radio-section">
+<div className="mb-8">
 
-<label>Have Certifications? <span>*</span></label>
+<label className="block mb-2 font-medium text-slate-700">
+Have Certifications? <span className="text-red-500">*</span>
+</label>
 
-<div className="radio-group">
+<div className="flex items-center gap-6">
 
-<label>
+<label className="flex items-center gap-2 cursor-pointer">
 <input
 type="radio"
 name="certification"
 value="Yes"
 checked={certification === "Yes"}
-onChange={(e)=>setCertification(e.target.value)}
+onChange={(e)=>{
+setCertification(e.target.value);
+setErrors({...errors,certification:""});
+}}
 />
 Yes
 </label>
 
-<label>
+<label className="flex items-center gap-2 cursor-pointer">
 <input
 type="radio"
 name="certification"
 value="No"
 checked={certification === "No"}
-onChange={(e)=>setCertification(e.target.value)}
+onChange={(e)=>{
+setCertification(e.target.value);
+setErrors({...errors,certification:""});
+}}
 />
 No
 </label>
 
 </div>
 
+{errors.certification && (
+<p className="text-red-500 text-sm mt-1">{errors.certification}</p>
+)}
+
 </div>
 
 
-<div className="button-area">
+{/* Button */}
 
-<button className="next-btn" onClick={handleSubmit}>
+<div className="mt-10 flex justify-end">
+
+<button
+onClick={handleSubmit}
+className="bg-blue-500 text-white px-8 py-3 rounded-lg hover:bg-blue-600"
+>
 Submit
 </button>
 
 </div>
+
+
+{/* Success Message */}
+
+{submitted && (
+<p className="text-green-600 font-semibold text-center mt-6">
+Form Submitted Successfully
+</p>
+)}
 
 </div>
 

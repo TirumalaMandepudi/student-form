@@ -1,7 +1,4 @@
-
-
 import React, { useState } from "react";
-import "./StudentForm.css";
 
 function PersonalInfo({ nextStep }) {
 
@@ -19,47 +16,43 @@ const handleNext = () => {
 
 let valid = true;
 
-
 if(fullName === ""){
-setFullNameError("Full name is required");
+setFullNameError("**Full name is required**");
 valid = false;
 }
 else if(!/^[A-Za-z\s]+$/.test(fullName)){
-setFullNameError("Only letters allowed");
+setFullNameError("**Only letters allowed**");
 valid = false;
 }
 else{
 setFullNameError("");
 }
 
-
 if(fatherName === ""){
-setFatherNameError("Father name is required");
+setFatherNameError("**Father name is required**");
 valid = false;
 }
 else if(!/^[A-Za-z\s]+$/.test(fatherName)){
-setFatherNameError("Only letters allowed");
+setFatherNameError("**Only letters allowed**");
 valid = false;
 }
 else{
 setFatherNameError("");
 }
 
-// Email validation (optional)
 if(email !== "" && !email.includes("@gmail.com")){
-setEmailError("Enter valid email");
+setEmailError("**Enter valid email**");
 valid = false;
 }else{
 setEmailError("");
 }
 
-
 if(mobile === ""){
-setMobileError("Mobile number required");
+setMobileError("**Mobile number required**");
 valid = false;
 }
 else if(!/^[6-9][0-9]{9}$/.test(mobile)){
-setMobileError("Mobile must start with 6-9 and be 10 digits");
+setMobileError("**Mobile must start with 6-9 and be 10 digits**");
 valid = false;
 }
 else{
@@ -73,19 +66,38 @@ nextStep();
 };
 
 return (
-<div className="page">
 
-<div className="form-card">
+<div className="flex justify-center bg-slate-300 mt-6 px-4">
 
-<div className="form-header">
-<div className="step-circle">1</div>
-<h2>Personal Information</h2>
+<div className="bg-white w-full max-w-3xl p-10 rounded-xl shadow-lg">
+
+{/* Header */}
+
+<div className="flex items-center mb-8">
+
+<div className="w-11 h-11 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold mr-4">
+1
 </div>
 
-<div className="form-grid">
+<h2 className="text-xl font-semibold text-slate-800">
+Personal Information
+</h2>
 
-<div className="form-field">
-<label>Full Name <span>*</span></label>
+</div>
+
+
+{/* Form Grid */}
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-12">
+
+
+{/* Full Name */}
+
+<div>
+
+<label className="block mb-2 font-medium text-slate-700">
+Full Name <span className="text-red-500">*</span>
+</label>
 
 <input
 type="text"
@@ -95,12 +107,24 @@ onChange={(e)=>{
 const value = e.target.value.replace(/[^A-Za-z\s]/g,"");
 setFullName(value);
 }}
+className="w-full p-4 rounded-xl border border-gray-300 focus:border-blue-500 outline-none"
 />
-{fullNameError && <p className="error">{fullNameError}</p>}
+
+{fullNameError && (
+<p className="text-red-500 text-sm mt-1">{fullNameError}</p>
+)}
+
 </div>
 
-<div className="form-field">
-<label>Father's Name <span>*</span></label>
+
+{/* Father Name */}
+
+<div>
+
+<label className="block mb-2 font-medium text-slate-700">
+Father's Name <span className="text-red-500">*</span>
+</label>
+
 <input
 type="text"
 placeholder="Enter father's name"
@@ -109,26 +133,46 @@ onChange={(e)=>{
 const value = e.target.value.replace(/[^A-Za-z\s]/g,"");
 setFatherName(value);
 }}
+className="w-full p-4 rounded-xl border border-gray-300 focus:border-blue-500 outline-none"
 />
-{fatherNameError && <p className="error">{fatherNameError}</p>}
+
+{fatherNameError && (
+<p className="text-red-500 text-sm mt-1">{fatherNameError}</p>
+)}
+
 </div>
 
-<div className="form-field">
-<label>Email ID</label>
+
+{/* Email */}
+
+<div>
+
+<label className="block mb-2 font-medium text-slate-700">
+Email ID
+</label>
 
 <input
 type="email"
 placeholder="example@email.com"
 value={email}
 onChange={(e)=>setEmail(e.target.value)}
+className="w-full p-4 rounded-xl border border-gray-300 focus:border-blue-500 outline-none"
 />
 
-{emailError && <p className="error">{emailError}</p>}
+{emailError && (
+<p className="text-red-500 text-sm mt-1">{emailError}</p>
+)}
 
 </div>
 
-<div className="form-field">
-<label>Mobile Number <span>*</span></label>
+
+{/* Mobile */}
+
+<div>
+
+<label className="block mb-2 font-medium text-slate-700">
+Mobile Number <span className="text-red-500">*</span>
+</label>
 
 <input
 type="text"
@@ -139,23 +183,35 @@ onChange={(e)=>{
 const value = e.target.value.replace(/[^0-9]/g,"");
 setMobile(value);
 }}
+className="w-full p-4 rounded-xl border border-gray-300 focus:border-blue-500 outline-none"
 />
 
-{mobileError && <p className="error">{mobileError}</p>}
+{mobileError && (
+<p className="text-red-500 text-sm mt-1">{mobileError}</p>
+)}
 
 </div>
 
 </div>
 
-<div className="button-area">
-<button className="next-btn" onClick={handleNext}>
+
+{/* Button */}
+
+<div className="mt-10 flex justify-end">
+
+<button
+onClick={handleNext}
+className="bg-blue-500 text-white px-8 py-3 rounded-lg hover:bg-blue-600"
+>
 Next
 </button>
-</div>
 
 </div>
 
 </div>
+
+</div>
+
 );
 
 }

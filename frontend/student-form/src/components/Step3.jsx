@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./StudentForm.css";
 
 function Step3({ nextStep }) {
 
@@ -23,48 +22,59 @@ nextStep();
 
 return(
 
-<div className="page">
+<div className="flex justify-center bg-slate-300 mt-6 px-4">
 
-<div className="form-card">
+<div className="bg-white w-full max-w-3xl p-10 rounded-xl shadow-lg">
 
-<div className="form-header">
-<div className="step-circle-purple">3</div>
-<h2>Course Interest & Skills</h2>
+{/* Header */}
+
+<div className="flex items-center mb-8">
+
+<div className="w-11 h-11 bg-purple-500 text-white rounded-full flex items-center justify-center font-bold mr-4">
+3
+</div>
+
+<h2 className="text-xl font-semibold text-slate-800">
+Course Interest & Skills
+</h2>
+
 </div>
 
 
 {/* Reason Section */}
 
-<h4>Reason for Choosing This Course (Multiple Selection Allowed)</h4>
+<h4 className="text-lg font-medium text-slate-700 mb-4">
+Reason for Choosing This Course (Multiple Selection Allowed)
+</h4>
 
-<div className="checkbox-grid">
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Personal Interest",setReasons,reasons)} />
 Personal Interest
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Family Suggestion",setReasons,reasons)} />
 Family Suggestion
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Job Opportunities",setReasons,reasons)} />
 Job Opportunities
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Business Purpose",setReasons,reasons)} />
 Business Purpose
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Higher Studies",setReasons,reasons)} />
 Higher Studies Plan
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Other",setReasons,reasons)} />
 Other
 </label>
@@ -74,41 +84,43 @@ Other
 
 {/* Interest Section */}
 
-<h4>Area of Interest (Multiple Selection Allowed)</h4>
+<h4 className="text-lg font-medium text-slate-700 mb-4">
+Area of Interest (Multiple Selection Allowed)
+</h4>
 
-<div className="checkbox-grid">
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Core Subjects",setInterests,interests)} />
 Core Subjects
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Research",setInterests,interests)} />
 Research
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Software",setInterests,interests)} />
 Software / Technical
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Management",setInterests,interests)} />
 Management
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Entrepreneurship",setInterests,interests)} />
 Entrepreneurship
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Government",setInterests,interests)} />
 Government Jobs
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Private",setInterests,interests)} />
 Private Sector Jobs
 </label>
@@ -118,41 +130,43 @@ Private Sector Jobs
 
 {/* Skills Section */}
 
-<h4>Skills Want to Develop (Multiple Selection Allowed)</h4>
+<h4 className="text-lg font-medium text-slate-700 mb-4">
+Skills Want to Develop (Multiple Selection Allowed)
+</h4>
 
-<div className="checkbox-grid">
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Communication",setSkills,skills)} />
 Communication Skills
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Technical",setSkills,skills)} />
 Technical Skills
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Programming",setSkills,skills)} />
 Programming
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Leadership",setSkills,skills)} />
 Leadership
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Problem Solving",setSkills,skills)} />
 Problem Solving
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Public Speaking",setSkills,skills)} />
 Public Speaking
 </label>
 
-<label className="checkbox-card">
+<label className="border border-gray-300 rounded-lg p-3 flex items-center gap-2 cursor-pointer">
 <input type="checkbox" onChange={()=>handleCheckbox("Analytical",setSkills,skills)} />
 Analytical Skills
 </label>
@@ -160,10 +174,17 @@ Analytical Skills
 </div>
 
 
-<div className="button-area">
-<button className="next-btn" onClick={handleNext}>
+{/* Button */}
+
+<div className="mt-10 flex justify-end">
+
+<button
+onClick={handleNext}
+className="bg-blue-500 text-white px-8 py-3 rounded-lg hover:bg-blue-600"
+>
 Next
 </button>
+
 </div>
 
 </div>

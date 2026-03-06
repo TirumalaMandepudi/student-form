@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./StudentForm.css";
 
 function Step2({ nextStep, prevStep }) {
 
@@ -9,52 +8,102 @@ const [year,setYear] = useState("");
 const [studyYear,setStudyYear] = useState("");
 const [cgpa,setCgpa] = useState("");
 
+const [errors,setErrors] = useState({});
+
 const handleNext = () => {
 
-if(
-collegeCode === "" ||
-course === "" ||
-year === "" ||
-studyYear === "" ||
-cgpa === ""
-){
-alert("Please fill all fields");
-return;
+let newErrors = {};
+
+if(collegeCode === ""){
+newErrors.collegeCode = "College code is required";
 }
 
+if(course === ""){
+newErrors.course = "Please select a course";
+}
+
+if(year === ""){
+newErrors.year = "Please select academic year";
+}
+
+if(studyYear === ""){
+newErrors.studyYear = "Please select year of study";
+}
+
+if(cgpa === ""){
+newErrors.cgpa = "Please select CGPA";
+}
+
+setErrors(newErrors);
+
+if(Object.keys(newErrors).length === 0){
 nextStep();
+}
 
 };
 
 return (
 
-<div className="page">
+<div className="flex justify-center bg-slate-300 pt-10 pb-8 px-4 overflow-visible">
 
-<div className="form-card">
+<div className="bg-white w-full max-w-3xl pt-10 px-6 md:px-10 pb-6 rounded-xl shadow-lg overflow-visible">
 
-<div className="form-header">
-<div className="step-circle-green">2</div>
-<h2>Academic Information</h2>
+{/* Header */}
+
+<div className="flex items-center mb-8">
+
+<div className="w-11 h-11 bg-green-500 text-white rounded-full flex items-center justify-center font-bold mr-4">
+2
 </div>
 
-<div className="form-grid">
+<h2 className="text-xl font-semibold text-slate-800">
+Academic Information
+</h2>
 
-<div className="form-field">
-<label>College Code <span>*</span></label>
+</div>
+
+
+{/* Form Grid */}
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-y-8 gap-x-10">
+
+
+{/* College Code */}
+
+<div>
+
+<label className="block mb-2 font-medium text-slate-700">
+College Code <span className="text-red-500">*</span>
+</label>
+
 <input
 placeholder="Enter college code"
 value={collegeCode}
 onChange={(e)=>setCollegeCode(e.target.value)}
+className="w-full max-w-full p-3 md:p-4 rounded-xl border border-gray-300 focus:border-blue-500 outline-none"
 />
+
+{errors.collegeCode && (
+<p className="text-red-500 text-sm mt-1">{errors.collegeCode}</p>
+)}
+
 </div>
 
-<div className="form-field">
-<label>Department / Course <span>*</span></label>
+
+{/* Course */}
+
+<div>
+
+<label className="block mb-2 font-medium text-slate-700">
+Department / Course <span className="text-red-500">*</span>
+</label>
 
 <select
 value={course}
 onChange={(e)=>setCourse(e.target.value)}
+className="block w-full max-w-full p-3 md:p-4 text-sm md:text-base rounded-xl border border-gray-300 bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
 >
+
 <option value="">Select Course</option>
 <option>B.Tech</option>
 <option>B.Sc</option>
@@ -66,66 +115,114 @@ onChange={(e)=>setCourse(e.target.value)}
 <option>MCA</option>
 <option>MBA</option>
 <option>Other</option>
+
 </select>
+
+{errors.course && (
+<p className="text-red-500 text-sm mt-1">{errors.course}</p>
+)}
 
 </div>
 
-<div className="form-field">
-<label>Academic Year <span>*</span></label>
+
+{/* Academic Year */}
+
+<div>
+
+<label className="block mb-2 font-medium text-slate-700">
+Academic Year <span className="text-red-500">*</span>
+</label>
 
 <select
 value={year}
 onChange={(e)=>setYear(e.target.value)}
+className="block w-full max-w-full p-3 md:p-4 text-sm md:text-base rounded-xl border border-gray-300 bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
 >
+
 <option value="">Select Academic Year</option>
 <option>2023-2024</option>
 <option>2024-2025</option>
 <option>2025-2026</option>
+
 </select>
+
+{errors.year && (
+<p className="text-red-500 text-sm mt-1">{errors.year}</p>
+)}
 
 </div>
 
-<div className="form-field">
-<label>Year of Study <span>*</span></label>
+
+{/* Year of Study */}
+
+<div>
+
+<label className="block mb-2 font-medium text-slate-700">
+Year of Study <span className="text-red-500">*</span>
+</label>
 
 <select
 value={studyYear}
 onChange={(e)=>setStudyYear(e.target.value)}
+className="block w-full max-w-full p-3 md:p-4 text-sm md:text-base rounded-xl border border-gray-300 bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
 >
+
 <option value="">Select Year of Study</option>
 <option>1st Year</option>
 <option>2nd Year</option>
 <option>3rd Year</option>
 <option>4th Year</option>
 <option>5th Year</option>
+
 </select>
+
+{errors.studyYear && (
+<p className="text-red-500 text-sm mt-1">{errors.studyYear}</p>
+)}
 
 </div>
 
-<div className="form-field full-width">
-<label>Current CGPA / Percentage <span>*</span></label>
+
+{/* CGPA */}
+
+<div className="md:col-span-2">
+
+<label className="block mb-2 font-medium text-slate-700">
+Current CGPA / Percentage <span className="text-red-500">*</span>
+</label>
 
 <select
 value={cgpa}
 onChange={(e)=>setCgpa(e.target.value)}
+className="block w-full max-w-full p-3 md:p-4 text-sm md:text-base rounded-xl border border-gray-300 bg-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
 >
+
 <option value="">Select CGPA / Percentage Range</option>
 <option>Below 60%</option>
 <option>60% - 70%</option>
 <option>70% - 80%</option>
 <option>80% - 90%</option>
 <option>Above 90%</option>
+
 </select>
 
-</div>
+{errors.cgpa && (
+<p className="text-red-500 text-sm mt-1">{errors.cgpa}</p>
+)}
 
 </div>
 
-<div className="button-area">
+</div>
 
 
+{/* Button */}
 
-<button className="next-btn" onClick={handleNext}>
+<div className="mt-8 flex justify-end">
+
+<button
+onClick={handleNext}
+className="bg-blue-500 text-white px-8 py-3 rounded-lg hover:bg-blue-600 transition"
+>
 Next
 </button>
 
